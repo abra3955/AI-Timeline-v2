@@ -1,0 +1,122 @@
+/* timeline-enhanced.css - Additional styles for enhanced timeline */
+
+/* Collapse/Expand controls */
+.collapse-control {
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.collapse-control:hover {
+    transform: scale(1.1);
+    background: #f0f0f0 !important;
+    border-color: var(--lightbackg) !important;
+}
+
+/* Collapsed period indicator */
+.collapsed-period {
+    background: #f8f9fa;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border-left: 3px solid #999;
+    transition: all 0.3s ease;
+}
+
+.collapsed-period:hover {
+    background: #e9ecef;
+}
+
+/* Enhanced timeline styling */
+.timeline {
+    transition: height 0.5s ease;
+}
+
+.year-label {
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+/* Visual indicator for collapsible sections */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: -45px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ddd;
+}
+
+/* Event cards enhancement */
+.event {
+    transition: all 0.3s ease;
+    position: absolute;
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    border-left: 5px solid #4b6cb7;
+    max-width: 270px;
+}
+
+.event:hover {
+    background: #f8f9fc;
+    transform: scale(1.05);
+    z-index: 10;
+    border-left: 5px solid #ff7f50;
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Smooth animations */
+@keyframes expandIn {
+    from {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes collapseOut {
+    from {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+    to {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+}
+
+/* Period highlight on hover */
+.timeline-period {
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    background: rgba(255, 255, 0, 0.1);
+    border: 1px dashed #ccc;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.collapse-control:hover ~ .timeline-period {
+    opacity: 1;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 810px) {
+    .collapse-control {
+        left: -35px;
+        width: 20px;
+        height: 20px;
+        font-size: 14px;
+    }
+    
+    .collapsed-period {
+        font-size: 11px;
+        left: 10px;
+    }
+}

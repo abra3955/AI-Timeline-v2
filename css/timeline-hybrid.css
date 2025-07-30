@@ -1,0 +1,402 @@
+/* timeline-hybrid.css */
+
+.hybrid-timeline-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    min-height: 1200px;
+}
+
+/* Visual Timeline on the left */
+.visual-timeline-wrapper {
+    position: sticky;
+    top: 20px;
+    width: 120px;
+    height: calc(100vh - 40px);
+    max-height: 1200px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#visual-timeline {
+    position: relative;
+    width: 80px;
+    margin: 0 auto;
+    height: 1010px; /* (2000-1900) * 10 + padding */
+    background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+    border-left: 4px solid #333;
+    border-radius: 2px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+/* Year markers */
+.year-marker {
+    position: absolute;
+    left: -30px;
+    width: 30px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    color: #666;
+}
+
+.year-marker::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 8px;
+    height: 1px;
+    background: #666;
+}
+
+.year-marker span {
+    margin-right: 5px;
+    font-weight: 500;
+}
+
+/* Era blocks */
+.era-block {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.era-block:hover {
+    opacity: 0.8;
+}
+
+/* Event indicators */
+.event-indicator {
+    position: absolute;
+    left: -6px;
+    width: 8px;
+    height: 8px;
+    background: #4b6cb7;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.event-indicator.high-priority {
+    width: 12px;
+    height: 12px;
+    left: -8px;
+    background: #ff4444;
+}
+
+.event-indicator.medium-priority {
+    width: 10px;
+    height: 10px;
+    left: -7px;
+    background: #ff7f50;
+}
+
+.event-indicator:hover {
+    transform: scale(1.5);
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.event-indicator.highlighted {
+    animation: pulse 1s infinite;
+    box-shadow: 0 0 20px #ff7f50;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+}
+
+/* Main timeline content */
+.timeline-events-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Connection canvas */
+#connection-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Era sections - reuse existing styles but adjust for new layout */
+.era-section {
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.era-header {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s;
+}
+
+.era-header:hover {
+    background-color: #f5f5f5;
+}
+
+/* Era color coding */
+.era-header.pre-ai { 
+    background-color: #99999915; 
+    border-left: 5px solid #999999;
+}
+.era-header.golden-age { 
+    background-color: #FFD70015; 
+    border-left: 5px solid #FFD700;
+}
+.era-header.first-winter { 
+    background-color: #ADD8E615; 
+    border-left: 5px solid #ADD8E6;
+}
+.era-header.expert-systems { 
+    background-color: #FFA50015; 
+    border-left: 5px solid #FFA500;
+}
+.era-header.second-winter { 
+    background-color: #00008B15; 
+    border-left: 5px solid #00008B;
+}
+
+/* Expand/collapse buttons */
+.expand-btn {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #666;
+    border-radius: 50%;
+    background: white;
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.era-header:hover .expand-btn {
+    transform: scale(1.1);
+    border-color: var(--lightbackg);
+}
+
+.era-title {
+    flex: 1;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.era-years {
+    color: #666;
+    font-size: 1em;
+}
+
+/* Era content */
+.era-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out;
+}
+
+.era-content.expanded {
+    max-height: 3000px;
+    transition: max-height 0.5s ease-in;
+}
+
+/* Year groups */
+.year-group {
+    border-top: 1px solid #eee;
+    padding: 10px 20px;
+    position: relative;
+}
+
+.year-header {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.year-header:hover {
+    background-color: #fafafa;
+    margin: 0 -10px;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.year-expand-btn {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #999;
+    border-radius: 3px;
+    background: white;
+    font-size: 14px;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.year-header:hover .year-expand-btn {
+    border-color: var(--lightbackg);
+    transform: scale(1.1);
+}
+
+.year-label {
+    font-weight: bold;
+    color: #444;
+    margin-right: 10px;
+}
+
+.event-count {
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Events list */
+.events-list {
+    margin-left: 30px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.events-list.expanded {
+    max-height: 2000px;
+    transition: max-height 0.3s ease-in;
+    margin-top: 10px;
+}
+
+/* Event items */
+.event-item {
+    padding: 10px;
+    margin: 5px 0;
+    background: #f8f9fc;
+    border-left: 4px solid #4b6cb7;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.event-item:hover {
+    background: #e8e9f2;
+    border-left-color: #ff7f50;
+    transform: translateX(5px);
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+.event-title {
+    font-weight: bold;
+    color: #333;
+}
+
+.event-description {
+    color: #666;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+/* Modal styles - reuse existing */
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    display: none;
+    z-index: 1000;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 999;
+}
+
+/* Mobile responsive */
+@media (max-width: 968px) {
+    .hybrid-timeline-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .visual-timeline-wrapper {
+        position: relative;
+        width: 100%;
+        height: 200px;
+        max-height: 200px;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+    
+    #visual-timeline {
+        width: 1010px;
+        height: 80px;
+        transform: rotate(90deg) translateY(-465px);
+        transform-origin: center;
+        margin-left: 465px;
+    }
+    
+    .year-marker {
+        transform: rotate(-90deg);
+        left: 30px;
+    }
+    
+    .event-indicator {
+        top: -6px;
+        left: auto;
+    }
+    
+    #connection-canvas {
+        display: none;
+    }
+}
+
+/* Scrollbar styling */
+.visual-timeline-wrapper::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.visual-timeline-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.visual-timeline-wrapper::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.visual-timeline-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

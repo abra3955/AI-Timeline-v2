@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>AI History - Timeline</title>
+        <link rel="icon" href="images/stThomasIcon.png" type="image/png">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/normalize.css" />
+        <link rel="stylesheet" href="css/styles.css" />
+        <link rel="stylesheet" href="css/timeline-hybrid.css" />
+    </head>
+    <body>
+        <div id="header">
+            <div class="hcol1">
+                <img src="images/StThomasLogo.png" class="img"/>
+            </div>
+            <div class="hcol2"><h1>The History of Artificial Intelligence</h1></div>
+        </div>
+        <div id="header2">
+            <div>
+                <nav id="main-nav">
+                    <ul id="nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="timeline3.html" class="current">Timeline</a>
+                            <ul>
+                                <li><a href="timeline4.html">Ancient</a></li>
+                                <li><a href="timeline2.html">1600-1900</a></li>
+                                <li><a href="timeline.html">1900-2000</a></li>
+                                <li><a href="timeline3.html">2000-Present</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="people.html">People</a></li>
+                        <li><a href="glossary.html">Glossary</a></li>
+                        <li><a href="onlineResources.html">Online Resources</a></li>
+                        <li><a href="readings.html">Further Readings</a></li>
+                        <li><a href="papers.html">Academic Papers</a></li>
+                    </ul>
+                </nav>
+                <button id="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <h1 class="center">1900 - 2000 Timeline</h1>
+        <div class="description">Explore the key milestones in AI history. The visual timeline on the left shows all events, while the main area allows detailed exploration.</div>
+
+        <ul>
+            <li>
+                <a class="link-button" href="timeline4.html">View 400 BCE - 1600 CE Timeline</a>
+                <a class="link-button" href="timeline2.html">View 1600-1900 CE Timeline</a>
+                <a class="link-button2" href="timeline.html">Currently Viewing 1900-2000 CE Timeline</a>
+                <a class="link-button" href="timeline3.html">View 2000-Present Timeline</a>
+            </li>
+        </ul>
+        <div class="filters">
+            <select id="categoryFilter">
+                <option value="all">All Events</option>
+                <option value="NeuralNets">Neural Networks</option>
+                <option value="SymbolicAI">Symbolic AI</option>
+                <option value="GenerativeAI">Generative AI</option>
+                <option value="NLP">Natural Language Processing</option>
+                <option value="ImageProcessing">Image Processing</option>
+                <option value="FoundationalIssues">Foundational Issues</option>
+                <option value="Milestones">Milestones</option>
+                <option value="TechnologicalAdvancements">Technological Advancements</option>
+                <option value="Hardware">Hardware</option>
+            </select>
+        </div>
+        <div id="spinner" class="spinner" style="display: none;"></div>
+        
+        <!-- Hybrid timeline structure -->
+        <div class="hybrid-timeline-container">
+            <!-- Visual timeline on the left -->
+            <div class="visual-timeline-wrapper">
+                <div id="visual-timeline"></div>
+            </div>
+            
+            <!-- Main timeline content -->
+            <div class="timeline-events-wrapper">
+                <div id="timeline-content"></div>
+            </div>
+            
+            <!-- Canvas for connection lines -->
+            <canvas id="connection-canvas"></canvas>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal-overlay" onclick="hideModal()"></div>
+        <div class="modal" id="modal">
+            <button class="close-modal" onclick="hideModal()">×</button>
+            <div id="modal-content"></div>
+            <div class="nav-buttons">
+                <button id="prev-event" class="nav-btn">← Previous</button>
+                <button id="next-event" class="nav-btn">Next →</button>
+            </div>
+        </div>
+
+        <script src="js/fetch.js"></script>
+        <script src="js/timeline-hybrid.js"></script>
+    </body>
+    <div id="footer">
+        <div class="fcol1">
+            <p>Page Sources:</p>
+            <ul id="references">
+                <li><a href="https://plato.stanford.edu/entries/artificial-intelligence/" target="_blank">Stanford Encyclopedia of Philosophy</a></li>
+                <li><a href="https://oecs.mit.edu/" target="_blank">Open Encyclopedia of Cognitive Science</a></li>
+                <li><a href="https://books.google.com/books?id=ig8mHog30X0C&printsec=frontcover&source=gbs_ge_summary_r&cad=0#v=onepage&q&f=false" target="_blank">Artificial Intelligence Critical Concepts</a></li>
+                <li><a href="https://www.britannica.com/technology/robotics">Britannica</a></li>
+            </ul>
+        </div>
+        <div class="fcol2">
+            <p>© This website was created by 
+                <a href="https://pieh6361.dima358.com/portfolio" target="_blank" rel="noopener noreferrer">
+                    Mitchell Piehl
+                </a> 
+                for a course at the University of St. Thomas.
+            </p>
+        </div>
+    </div>
+</html>
