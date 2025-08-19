@@ -81,11 +81,11 @@ function renderContent() {
         const nameEl = document.createElement("h2");
         nameEl.textContent = concept.title;
 
-        const desc = document.createElement("p");
-        desc.textContent = concept.description;
+        // const desc = document.createElement("p");
+        // desc.textContent = concept.description;
 
         p2.appendChild(nameEl);
-        p2.appendChild(desc);
+        // p2.appendChild(desc);
 
         gridDiv.appendChild(p1);
         gridDiv.appendChild(p2);

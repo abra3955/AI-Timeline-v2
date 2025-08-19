@@ -7,57 +7,160 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="css/normalize.css" />
         <link rel="stylesheet" href="css/styles.css" />
+        <link rel="stylesheet" href="css/modern-enhancements.css" />
+        <link rel="stylesheet" href="css/modern-resources.css" />
     </head>
-    <body>
-        <div id="header">
-            <div class="hcol1">
-                <img src="images/StThomasLogo.png" class="img"/>
+    <body class="modern-page">
+        <!-- Modern Header with Animation -->
+         <!-- Modern Header with Animation -->
+        <div id="header" class="modern-header">
+            <div class="header-background"></div>
+            <div class="header-content">
+                <div class="hcol1">
+                    <img src="images/ST_sig_REV.png" class="img logo-animated"/>
+                </div>
+                <div class="hcol2">
+                    <h1 class="main-title">Foundations and History of <span class="highlight-text">Artificial Intelligence</span></h1>
+                </div>
             </div>
-            <div class="hcol2"><h1>The History of Artificial Intelligence</h1></div>
         </div>
-        <div id="header2">
-            <div>
+        
+        <!-- Enhanced Navigation -->
+        <div id="header2" class="modern-nav">
+            <div class="nav-wrapper">
                 <nav id="main-nav">
                     <ul id="nav">
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="timeline3.html">Timeline</a>
-                            <ul>
-                                <li><a href="timeline4.html">Ancient</a></li>
-                                <li><a href="timeline2.html">1600-1900</a></li>
-                                <li><a href="timeline.html">1900-2000</a></li>
-                                <li><a href="timeline3.html">2000-Present</a></li>
+                        <li class="has-dropdown">
+                            <a href="timeline3.html">Timeline</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="timeline4.html"><span class="era-icon">🏛️</span> Ancient</a></li>
+                                <li><a href="timeline2.html"><span class="era-icon">⚙️</span> 1600-1900</a></li>
+                                <li><a href="timeline.html"><span class="era-icon">🔬</span> 1900-2000</a></li>
+                                <li><a href="timeline3.html"><span class="era-icon">🤖</span> 2000-Present</a></li>
                             </ul>
                         </li>
                         <li><a href="people.html">People</a></li>
                         <li><a href="glossary.html">Glossary</a></li>
-                        <li><a href="onlineResources.html">Online Resources</a></li>
-                        <!-- <li><a href="readings.html">Further Readings</a></li> -->
-                        <li><a href="papers.html">Foundational Contribution</a></li>
+                        <li><a href="onlineResources.html" class="current">Resources</a></li>
+                        <li><a href="papers.html">Foundational Contributions</a></li>
                     </ul>
                 </nav>
-                <button id="mobile-menu-toggle" onclick="toggleMobileMenu()">
+
+                <button id="mobile-menu-toggle" class="modern-menu-toggle" onclick="toggleMobileMenu()">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
             </div>
         </div>
-        <h2 class="center">Online Resources</h2>
-        <div id="spinner" class="spinner" style="display: none;"></div>
-        <div class="link-container">
-        </div>
+
+        <!-- Hero Section -->
+        <section class="hero-section resources-hero">
+            <div class="hero-background">
+                <div class="animated-particles"></div>
+                <div class="resource-pattern"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title fade-in">Online Resources</h1>
+                <p class="hero-subtitle fade-in-delay">Explore curated content to deepen your understanding of AI</p>
+            </div>
+        </section>
+
+        <!-- Modern Content -->
+        <div class="modern-container">
+            <!-- Filter Section -->
+            <section class="filter-section fade-in">
+                <div class="filter-pills">
+                    <button class="filter-pill active" data-filter="all">
+                        <span class="pill-icon">🌟</span> All Resources
+                    </button>
+                    <button class="filter-pill" data-filter="video">
+                        <span class="pill-icon">🎥</span> Videos
+                    </button>
+                    <button class="filter-pill" data-filter="interactive">
+                        <span class="pill-icon">🎮</span> Interactive
+                    </button>
+                    <button class="filter-pill" data-filter="article">
+                        <span class="pill-icon">📄</span> Articles
+                    </button>
+                    <button class="filter-pill" data-filter="course">
+                        <span class="pill-icon">🎓</span> Courses
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="spinner" class="modern-spinner" style="display: none;">
+                <div class="spinner-circle"></div>
+                <p>Loading amazing resources...</p>
+            </div>
+
+            <!-- Resources Grid -->
+            <div class="resources-grid" id="resources-container">
+                <!-- Resources will be dynamically loaded here -->
+            </div>
+
+            <!-- Featured Resource Section
+            <section class="featured-section">
+                <h2 class="section-title">Featured Resource</h2>
+                <div class="featured-resource">
+                    <div class="featured-badge">Editor's Pick</div>
+                    <div class="featured-content">
+                        <h3>The Complete History of Neural Networks</h3>
+                        <p>An in-depth documentary exploring the evolution of neural networks from perceptrons to modern deep learning.</p>
+                        <div class="featured-meta">
+                            <span class="meta-item">📺 Video Series</span>
+                            <span class="meta-item">⏱️ 2.5 hours</span>
+                            <span class="meta-item">⭐ Highly Recommended</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="quick-links-section">
+                <h2 class="section-title">Quick Access</h2>
+                <div class="quick-links-grid">
+                    <a href="#" class="quick-link-card">
+                        <div class="quick-icon">🧠</div>
+                        <h4>Neural Network Playground</h4>
+                        <p>Interactive visualization of neural networks</p>
+                    </a>
+                    <a href="#" class="quick-link-card">
+                        <div class="quick-icon">📚</div>
+                        <h4>AI Ethics Library</h4>
+                        <p>Essential readings on AI ethics and society</p>
+                    </a>
+                    <a href="#" class="quick-link-card">
+                        <div class="quick-icon">🔬</div>
+                        <h4>Research Papers Hub</h4>
+                        <p>Access to groundbreaking AI research</p>
+                    </a>
+                    <a href="#" class="quick-link-card">
+                        <div class="quick-icon">🎯</div>
+                        <h4>Hands-on Tutorials</h4>
+                        <p>Learn by building AI projects</p>
+                    </a>
+                </div>
+            </section>
+
+         
+            <section class="newsletter-section">
+                <div class="newsletter-content">
+                    <h3>Stay Updated</h3>
+                    <p>Get the latest AI resources and updates delivered to your inbox</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button type="submit" class="newsletter-button">Subscribe</button>
+                    </form>
+                </div>
+            </section>
+        </div> -->
+
 
         <script src="js/fetch.js"></script>
-        <script src="js/onlineResources.js"></script>
+        <script src="js/modern-animations.js"></script>
+        <script src="js/modern-resources.js"></script>
     </body>
-    <div id="footer">
-        <div class="fcol2">
-            <p>© This website was created by 
-                <a href="https://pieh6361.dima358.com/portfolio" target="_blank" rel="noopener noreferrer">
-                    Mitchell Piehl
-                </a> 
-                for a course at the University of St. Thomas.
-            </p>
-        </div>
-    </div>
 </html>

@@ -7,36 +7,45 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="css/normalize.css" />
         <link rel="stylesheet" href="css/styles.css" />
+        <link rel="stylesheet" href="css/modern-enhancements.css" />
     </head>
     <body>
-        <div id="header">
-            <div class="hcol1">
-                <img src="images/StThomasLogo.png" class="img"/>
+        <!-- Modern Header with Animation -->
+        <div id="header" class="modern-header">
+            <div class="header-background"></div>
+            <div class="header-content">
+                <div class="hcol1">
+                    <img src="images/ST_sig_REV.png" class="img logo-animated"/>
+                </div>
+                <div class="hcol2">
+                    <h1 class="main-title">Foundations and History of <span class="highlight-text">Artificial Intelligence</span></h1>
+                </div>
             </div>
-            <div class="hcol2"><h1>The History of Artificial Intelligence</h1></div>
         </div>
-        <div id="header2">
-            <div>
+        
+        <!-- Enhanced Navigation -->
+        <div id="header2" class="modern-nav">
+            <div class="nav-wrapper">
                 <nav id="main-nav">
                     <ul id="nav">
                         <li><a href="index.html" class="current">Home</a></li>
-                        <li><a href="timeline3.html">Timeline</a>
-                            <ul>
-                                <li><a href="timeline4.html">Ancient</a></li>
-                                <li><a href="timeline2.html">1600-1900</a></li>
-                                <li><a href="timeline.html">1900-2000</a></li>
-                                <li><a href="timeline3.html">2000-Present</a></li>
+                        <li class="has-dropdown">
+                            <a href="timeline3.html" >Timeline</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="timeline4.html"><span class="era-icon">🏛️</span> Ancient</a></li>
+                                <li><a href="timeline2.html"><span class="era-icon">⚙️</span> 1600-1900</a></li>
+                                <li><a href="timeline.html"><span class="era-icon">🔬</span> 1900-2000</a></li>
+                                <li><a href="timeline3.html"><span class="era-icon">🤖</span> 2000-Present</a></li>
                             </ul>
                         </li>
                         <li><a href="people.html">People</a></li>
                         <li><a href="glossary.html">Glossary</a></li>
-                        <li><a href="onlineResources.html">Online Resources</a></li>
-                        <!-- <li><a href="readings.html">Further Readings</a></li> -->
-                        <li><a href="papers.html">Foundational Contribution</a></li>
+                        <li><a href="onlineResources.html">Resources</a></li>
+                        <li><a href="papers.html">Foundational Contributions</a></li>
                     </ul>
                 </nav>
 
-                <button id="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <button id="mobile-menu-toggle" class="modern-menu-toggle" onclick="toggleMobileMenu()">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -44,30 +53,149 @@
             </div>
         </div>
 
-        <div class="home-container">
-                <h2>Welcome!</h2>
-                <p>
-                    Hello and welcome to the site on the history of AI! This website will contain all 
-                    you need to know about important and significant events, people, and papers published throughout
-                    the history of Artificial Intelligence. 
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-background">
+                <div class="animated-particles"></div>
+                <div class="neural-network-bg"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title fade-in">Explore the Evolution of AI</h1>
+                <p class="hero-subtitle fade-in-delay">From ancient myths to modern marvels</p>
+                <div class="hero-stats fade-in-delay-2">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="2400">0</div>
+                        <div class="stat-label">Years of History</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="100">0</div>
+                        <div class="stat-label">Key Figures</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="500">0</div>
+                        <div class="stat-label">Milestones</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern Content Grid -->
+        <div class="modern-container">
+            <section class="welcome-section">
+                <h2 class="section-title">Welcome to the Journey</h2>
+                <p class="lead-text">
+                    Dive into the fascinating history of Artificial Intelligence, from philosophical foundations 
+                    to cutting-edge breakthroughs that shape our world today.
                 </p>
-                <p>
-                    Explore the <a href="timeline.html">timeline</a> to view an interactive display on all the events 
-                    with pictures, details, and links. Go to the <a href="people.html">people</a> tab to learn all about the significant 
-                    figures that have made artificial intelligence what it is today. View the <a href="papers.html">papers</a> section to 
-                    learn everything you need to know about the most influential papers that have revolutionized the industry. The <a href="readings.html">further readings</a> tab 
-                    will provide the literature where most of this content was gathered, and will include any recommended readings to learn more about the 
-                    topic of the history of artificial intelligence. The <a href="onlineResources.html">online resources</a> page will 
-                    provide you with a bunch of valuable and fun webpages for you to further explore these historical developments and gather an
-                    appreciation of everything that goes into AI. Finally, the <a href="fundamentals.html">glossary</a> page will explain all the fundamental 
-                    concepts that go into Artificial Intelligence, from mathematical foundations such as Boolean Logic to important neural network architectures 
-                    such as the transformer.
-                </p>
-                <p>
-                    Enjoy exploring!
-                </p>
+            </section>
+
+            <!-- Feature Cards Grid -->
+            <section class="features-grid">
+                <a href="timeline3.html" class="feature-card timeline-card">
+                    <div class="card-icon">📅</div>
+                    <h3>Interactive Timeline</h3>
+                    <p>Navigate through centuries of AI development with our dynamic, zoomable timeline featuring key events, breakthroughs, and turning points.</p>
+                    <div class="card-action">Explore Timeline →</div>
+                </a>
+
+                <a href="people.html" class="feature-card people-card">
+                    <div class="card-icon">👥</div>
+                    <h3>Influential People</h3>
+                    <p>Meet the visionaries, scientists, and pioneers who transformed abstract ideas into the AI technologies we use today.</p>
+                    <div class="card-action">Discover People →</div>
+                </a>
+
+                <a href="papers.html" class="feature-card papers-card">
+                    <div class="card-icon">📄</div>
+                    <h3>Foundational Contributions</h3>
+                    <p>Read about the groundbreaking research papers that established the theoretical foundations and practical applications of AI.</p>
+                    <div class="card-action">Browse Papers →</div>
+                </a>
+
+                <a href="glossary.html" class="feature-card glossary-card">
+                    <div class="card-icon">📚</div>
+                    <h3>AI Glossary</h3>
+                    <p>Understand key concepts, from Boolean logic to transformers, with clear explanations and visual examples.</p>
+                    <div class="card-action">Learn Terms →</div>
+                </a>
+
+                <a href="onlineResources.html" class="feature-card resources-card">
+                    <div class="card-icon">🌐</div>
+                    <h3>Online Resources</h3>
+                    <p>Access curated videos, interactive demos, and educational content to deepen your understanding of AI history.</p>
+                    <div class="card-action">Find Resources →</div>
+                </a>
+
+                <div class="feature-card course-card">
+                    <div class="card-icon">🎓</div>
+                    <h3>Course Material</h3>
+                    <p>Designed for the Foundations and History of AI course in the Masters of Arts in AI Leadership program at St. Thomas.</p>
+                    <div class="card-badge">Fall 2025</div>
+                </div>
+            </section>
+
+            <!-- Timeline Preview -->
+            <section class="timeline-preview">
+                <h2 class="section-title">Journey Through Time</h2>
+                <div class="timeline-eras">
+                    <a href="timeline4.html" class="era-preview ancient">
+                        <span class="era-date">400 BCE - 1600 CE</span>
+                        <span class="era-name">Ancient & Medieval</span>
+                        <span class="era-description">Myths, philosophy, and early automata</span>
+                    </a>
+                    <a href="timeline2.html" class="era-preview enlightenment">
+                        <span class="era-date">1600 - 1900</span>
+                        <span class="era-name">Age of Reason</span>
+                        <span class="era-description">Logic, computation, and mechanical minds</span>
+                    </a>
+                    <a href="timeline.html" class="era-preview modern">
+                        <span class="era-date">1900 - 2000</span>
+                        <span class="era-name">Birth of AI</span>
+                        <span class="era-description">From theory to practice</span>
+                    </a>
+                    <a href="timeline3.html" class="era-preview contemporary">
+                        <span class="era-date">2000 - Present</span>
+                        <span class="era-name">AI Revolution</span>
+                        <span class="era-description">Deep learning and beyond</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="cta-section">
+                <h2>Ready to Begin?</h2>
+                <p>Start your exploration with our interactive timeline or dive into any topic that interests you.</p>
+                <div class="cta-buttons">
+                    <a href="timeline3.html" class="btn-primary">Start with Timeline</a>
+                    <a href="people.html" class="btn-secondary">Meet the Pioneers</a>
+                </div>
+            </section>
         </div>
+
+        <!-- Modern Footer -->
+        <footer id="footer" class="modern-footer">
+             <div class="fcol1">
+            <p>Page References:</p>
+            <ul id="references">
+                <li><a href="https://plato.stanford.edu/entries/artificial-intelligence/" target="_blank">Stanford Encyclopedia of Philosophy</a></li>
+                <li><a href="https://oecs.mit.edu/" target="_blank">Open Encyclopedia of Cognitive Science</a></li>
+                <li><a href="https://books.google.com/books?id=ig8mHog30X0C&printsec=frontcover&source=gbs_ge_summary_r&cad=0#v=onepage&q&f=false" target="_blank">Artificial Intelligence Critical Concepts</a></li>
+                <li><a href="https://www.britannica.com/technology/robotics">Britannica</a></li>
+            </ul>
+        </div>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <p>© The initial version of the website was created by 
+                        <a href="https://pieh6361.dima358.com/portfolio" target="_blank" rel="noopener noreferrer">
+                            Mitchell Piehl
+                        </a> 
+                        for the University of St. Thomas
+                    </p>
+                </div>
+            </div>
+        </footer>
+
         <script src="js/fetch.js"></script>
-        <script> fetchAllData(); </script>
+        <script src="js/modern-animations.js"></script>
     </body>
 </html>

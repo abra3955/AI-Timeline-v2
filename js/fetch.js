@@ -40,6 +40,42 @@ async function fetchWithCache(url, cacheKey, durationMinutes, transform) {
     return transformed;
 }
 
+document.addEventListener('DOMContentLoaded', function() {
+            let lastScrollPosition = 0;
+            let modalScrollThreshold = 150; // pixels of scroll before closing modal
+            
+            window.addEventListener('scroll', function() {
+                const currentScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+                const scrollDistance = Math.abs(currentScrollPosition - lastScrollPosition);
+                
+                // Check if modal is visible
+                const modal = document.querySelector('.modal');
+                if (modal && modal.style.display !== 'none') {
+                    // If user has scrolled more than threshold, close the modal
+                    if (scrollDistance > modalScrollThreshold) {
+                        if (typeof hideModal === 'function') {
+                            hideModal();
+                        } else {
+                            // Fallback if hideModal function isn't available
+                            modal.style.display = 'none';
+                        }
+                        lastScrollPosition = currentScrollPosition;
+                    }
+                } else {
+                    // Update last scroll position when modal is not visible
+                    lastScrollPosition = currentScrollPosition;
+                }
+            });
+            
+            // Reset scroll position when modal opens
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('event')) {
+                    lastScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+                }
+            });
+        });
+
+        
 async function fetchAllData() {
     toggleSpinner(true);
 

@@ -194,20 +194,192 @@ function zoomOut() {
     animateZoom();
 }
 
+// Create styles for zoom control
+const zoomStyles = document.createElement('style');
+zoomStyles.textContent = `
+    .zoom-control-container {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 12px 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .zoom-control-container:hover {
+        background: rgba(0, 0, 0, 0.9);
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .zoom-icon {
+        width: 16px;
+        height: 16px;
+        opacity: 0.6;
+        cursor: pointer;
+        transition: opacity 0.2s;
+    }
+
+    .zoom-icon:hover {
+        opacity: 1;
+    }
+
+    .zoom-slider {
+        width: 150px;
+        height: 4px;
+        -webkit-appearance: none;
+        appearance: none;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        outline: none;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .zoom-slider:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .zoom-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: #ffffff;
+        border-radius: 50%;
+        cursor: grab;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .zoom-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .zoom-slider::-webkit-slider-thumb:active {
+        cursor: grabbing;
+        transform: scale(1.1);
+    }
+
+    .zoom-slider::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        background: #ffffff;
+        border-radius: 50%;
+        border: none;
+        cursor: grab;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .zoom-slider::-moz-range-thumb:hover {
+        transform: scale(1.2);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .zoom-slider::-moz-range-thumb:active {
+        cursor: grabbing;
+        transform: scale(1.1);
+    }
+
+    .zoom-value {
+        min-width: 45px;
+        text-align: center;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.8);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+`;
+document.head.appendChild(zoomStyles);
+
+// Create container
+const zoomContainer = document.createElement('div');
+zoomContainer.className = 'zoom-control-container';
+
+// Create zoom out icon
+const zoomOutIcon = document.createElement('svg');
+zoomOutIcon.className = 'zoom-icon';
+zoomOutIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M8 11h6"></path></svg>';
+zoomOutIcon.style.color = 'white';
+
+// Create zoom slider
 const zoomSlider = document.createElement('input');
+zoomSlider.className = 'zoom-slider';
 zoomSlider.type = 'range';
 zoomSlider.min = minZoom;
 zoomSlider.max = maxZoom;
 zoomSlider.step = zoomStep;
 zoomSlider.value = zoomLevel;
-zoomSlider.style.position = 'fixed';
-zoomSlider.style.bottom = '20px';
-zoomSlider.style.left = '50%';
-zoomSlider.style.transform = 'translateX(-50%)';
+
+// Create zoom in icon
+const zoomInIcon = document.createElement('svg');
+zoomInIcon.className = 'zoom-icon';
+zoomInIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>';
+zoomInIcon.style.color = 'white';
+
+// Create zoom value display
+const zoomValue = document.createElement('div');
+zoomValue.className = 'zoom-value';
+zoomValue.textContent = `${ Math.round(((zoomLevel * 100 - 300) / 900) * 99 + 1)}%`;
+
+// Add event listeners
 zoomSlider.addEventListener('input', (e) => {
     zoomTarget = parseFloat(e.target.value);
     animateZoom();
+    zoomValue.textContent = `${ Math.round(((zoomLevel * 100 - 300) / 900) * 99 + 1)}%`;
 });
-document.body.appendChild(zoomSlider);
+
+zoomOutIcon.addEventListener('click', () => {
+    const newValue = Math.max(parseFloat(zoomSlider.value) - parseFloat(zoomStep), parseFloat(minZoom));
+    zoomSlider.value = newValue;
+    zoomTarget = newValue;
+    animateZoom();
+    zoomValue.textContent = `${ Math.round(((zoomLevel * 100 - 300) / 900) * 99 + 1)}%`;
+});
+
+zoomInIcon.addEventListener('click', () => {
+    const newValue = Math.min(parseFloat(zoomSlider.value) + parseFloat(zoomStep), parseFloat(maxZoom));
+    zoomSlider.value = newValue;
+    zoomTarget = newValue;
+    animateZoom();
+    zoomValue.textContent = `${ Math.round(((zoomLevel * 100 - 300) / 900) * 99 + 1)}%`;
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey) {
+        if (e.key === '=' || e.key === '+') {
+            e.preventDefault();
+            zoomInIcon.click();
+        } else if (e.key === '-') {
+            e.preventDefault();
+            zoomOutIcon.click();
+        } else if (e.key === '0') {
+            e.preventDefault();
+            zoomSlider.value = 1;
+            zoomTarget = 1;
+            animateZoom();
+            zoomValue.textContent = '100%';
+        }
+    }
+});
+
+// Assemble and append
+zoomContainer.appendChild(zoomOutIcon);
+zoomContainer.appendChild(zoomSlider);
+zoomContainer.appendChild(zoomInIcon);
+zoomContainer.appendChild(zoomValue);
+document.body.appendChild(zoomContainer);
+
+
 
 initializePage();
