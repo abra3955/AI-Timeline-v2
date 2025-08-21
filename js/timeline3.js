@@ -200,7 +200,7 @@ zoomStyles.textContent = `
     .zoom-control-container {
         position: fixed;
         bottom: 20px;
-        left: 50%;
+        left: 85%;
         transform: translateX(-50%);
         background: rgba(0, 0, 0, 0.8);
         backdrop-filter: blur(10px);
